@@ -6,4 +6,5 @@ export const seoSchema = z.object({
     canonicalUrl: z.url().optional(),
     noIndex: z.boolean().default(false),
     ogImage: z.string().optional(),
+    keywords: z.array(z.string()).default([]),
 });
