@@ -1,5 +1,5 @@
 // @ts-check
-import { defineConfig } from 'astro/config';
+import { defineConfig, fontProviders } from 'astro/config';
 
 import tailwindcss from '@tailwindcss/vite';
 
@@ -12,6 +12,21 @@ export default defineConfig({
   vite: {
     plugins: [tailwindcss()]
   },
-
-  integrations: [mdx(), react()]
+  integrations: [mdx(), react()],
+  fonts: [
+    {
+      name: 'Inter',
+      cssVariable: '--font-sans',
+      provider: fontProviders.fontsource(),
+      weights: [400, 600],
+      subsets: ['latin'],
+    },
+    {
+      name: 'Instrument Serif',
+      cssVariable: '--font-heading',
+      provider: fontProviders.fontsource(),
+      weights: [400],
+      subsets: ['latin'],
+    },
+  ]
 });
