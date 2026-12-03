@@ -11,7 +11,7 @@ import {
 
 const page = defineCollection({
   loader: glob({
-    pattern: "**/*.{md.mdx}",
+    pattern: "**/*.{md,mdx}",
     base: "./src/data/pages",
   }),
   schema: pageSchema,
@@ -19,7 +19,7 @@ const page = defineCollection({
 
 const post = defineCollection({
   loader: glob({
-    pattern: "**/*.{md.mdx}",
+    pattern: "**/*.{md,mdx}",
     base: "./src/data/posts",
   }),
   schema: postSchema,
@@ -27,7 +27,7 @@ const post = defineCollection({
 
 const project = defineCollection({
   loader: glob({
-    pattern: "**/*.{md.mdx}",
+    pattern: "**/*.{md,mdx}",
     base: "./src/data/projects",
   }),
   schema: projectSchema,
@@ -35,7 +35,7 @@ const project = defineCollection({
 
 const component = defineCollection({
   loader: glob({
-    pattern: "**/*.{md.mdx}",
+    pattern: "**/*.{md,mdx}",
     base: "./src/data/components",
   }),
   schema: componentSchema,
@@ -43,7 +43,7 @@ const component = defineCollection({
 
 const section = defineCollection({
   loader: glob({
-    pattern: "**/*.{md.mdx}",
+    pattern: "**/*.{md,mdx}",
     base: "./src/data/sections",
   }),
   schema: sectionSchema,

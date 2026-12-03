@@ -6,7 +6,7 @@ import {
 } from '../objects/index';
 
 export const pageSchema = z.object({
-    title: z.string().min(20),
+    title: z.string().min(1),
     slug: z.string(),
     draft: z.boolean().default(false),
     author: authorSchema.optional(),

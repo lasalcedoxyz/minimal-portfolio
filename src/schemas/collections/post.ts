@@ -6,7 +6,7 @@ import {
 } from '../objects/index';
 
 export const postSchema = z.object({
-    title: z.string().min(20),
+    title: z.string().min(1),
     slug: z.string(),
     featured: z.boolean().default(false),
     draft: z.boolean().default(false),
