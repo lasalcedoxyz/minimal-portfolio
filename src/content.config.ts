@@ -1,53 +1,59 @@
-import { defineCollection } from 'astro:content';
-import { glob, file } from 'astro/loaders';
-import { z } from 'astro/zod';
-import { 
-    pageSchema, 
-    postSchema, 
-    projectSchema 
-} from './schemas/collections';
+import { defineCollection } from "astro:content";
+import { glob, file } from "astro/loaders";
+import { z } from "astro/zod";
+import {
+  pageSchema,
+  postSchema,
+  projectSchema,
+  componentSchema,
+  sectionSchema,
+} from "./schemas/collections";
 
 const page = defineCollection({
-    loader: glob({
-        pattern: "**/*.{md.mdx}",
-        base: "./src/data/pages",
-    }),
-    schema: z.object({
-        title: z.string(),
-        slug: z.string(),
-        updatedAt: z.coerce.date().optional(),
-        createdAt: z.coerce.date(),
-    })
+  loader: glob({
+    pattern: "**/*.{md.mdx}",
+    base: "./src/data/pages",
+  }),
+  schema: pageSchema,
 });
 
 const post = defineCollection({
-    loader: glob({
-        pattern: "**/*.{md.mdx}",
-        base: "./src/data/posts",
-    }),
-    schema: z.object({
-        title: z.string(),
-        slug: z.string(),
-        updatedAt: z.coerce.date().optional(),
-        createdAt: z.coerce.date(),
-    })
+  loader: glob({
+    pattern: "**/*.{md.mdx}",
+    base: "./src/data/posts",
+  }),
+  schema: postSchema,
 });
 
 const project = defineCollection({
-    loader: glob({
-        pattern: "**/*.{md.mdx}",
-        base: "./src/data/projects",
-    }),
-    schema: z.object({
-        title: z.string(),
-        slug: z.string(),
-        updatedAt: z.coerce.date().optional(),
-        createdAt: z.coerce.date(),
-    })
+  loader: glob({
+    pattern: "**/*.{md.mdx}",
+    base: "./src/data/projects",
+  }),
+  schema: projectSchema,
+});
+
+const component = defineCollection({
+  loader: glob({
+    pattern: "**/*.{md.mdx}",
+    base: "./src/data/components",
+  }),
+  schema: componentSchema,
+});
+
+const section = defineCollection({
+  loader: glob({
+    pattern: "**/*.{md.mdx}",
+    base: "./src/data/sections",
+  }),
+  schema: sectionSchema,
 });
 
 export const collections = {
-    page,
-    post,
-    project,
-}
+  page,
+  post,
+  project,
+  component,
+  section,
+};
+
