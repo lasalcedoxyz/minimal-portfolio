@@ -1,7 +1,15 @@
 ---
+import { getCollection, getEntry, render } from "astro:content";
 import Layout from '../../layouts/Layout.astro'
+
+const components = await getCollection('component');
 ---
 
 <Layout>
   <h2>Components</h2>
+  {components.map(component => (
+    <a href="/">
+      {component.data.title}
+    </a>
+  ))}
 </Layout>

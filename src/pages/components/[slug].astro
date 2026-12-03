@@ -1,0 +1,22 @@
+---
+import { getCollection, getEntry, render } from "astro:content";
+import Layout from '../../layouts/Layout.astro';
+
+export async function getStaticPaths() {
+  const components = await getCollection('component');
+  return components.map(component => ({
+    params: { 
+        slug: component.data.slug 
+    },
+    props: { component },
+  }));
+};
+
+const { component } = Astro.props;
+const { Content } = await render(component);
+---
+
+<Layout>
+    <h1>{component.data.title}</h1>
+    <Content/>
+</Layout>
